@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Flecheiro | Autenticidade e Pureza</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --ouro: #c5a059;
+            --ouro-gradiente: linear-gradient(135deg, #8a6d3b 0%, #e1c27d 50%, #8a6d3b 100%);
+            --verde-profundo: #04120b;
+            --branco-creme: #f4f1ea;
+        }
+
+        body {
+            background-color: var(--verde-profundo);
+            background-image: url('https://www.transparenttextures.com/patterns/dark-leather.png');
+            color: var(--branco-creme);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center;
+            overflow-x: hidden;
+        }
+
+        .main-wrapper { width: 100%; max-width: 900px; padding: 40px 20px; display: flex; flex-direction: column; align-items: center; }
+
+        header { text-align: center; margin-bottom: 60px; }
+        header h1 { font-family: 'Cinzel', serif; font-size: clamp(2.5rem, 8vw, 5rem); color: var(--ouro); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 10px; filter: drop-shadow(0 2px 10px rgba(0,0,0,0.5)); }
+        header p { font-family: 'Cinzel', serif; font-size: clamp(0.9rem, 2.5vw, 1.2rem); letter-spacing: 4px; color: var(--ouro); opacity: 0.8; }
+
+        .card-validacao {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            padding: 50px 20px;
+            border-radius: 4px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        /* Efeito de carregamento/status */
+        .status-scan {
+            font-family: 'Cinzel', serif;
+            color: var(--ouro);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+
+        .loader {
+            width: 50px; height: 50px;
+            border: 3px solid rgba(197, 160, 89, 0.2);
+            border-top: 3px solid var(--ouro);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .manifesto { margin-top: 100px; padding: 40px; background: rgba(197, 160, 89, 0.05); border-left: 2px solid var(--ouro); text-align: justify; }
+        .manifesto h3 { font-family: 'Cinzel', serif; color: var(--ouro); font-size: 1.8rem; margin-bottom: 25px; text-align: center; }
+
+        #resultado { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+        .certificado-box { background: #fff; color: #1a1a1a; width: 100%; max-width: 600px; padding: 40px 20px; border: 15px double var(--ouro); text-align: center; animation: entrada 0.5s ease-out; }
+
+        .info-detalhes { margin: 20px 0; padding: 15px; background: #f9f9f9; border: 1px solid #ddd; text-align: left; }
+        .info-detalhes p { margin-bottom: 5px; font-size: 0.9rem; color: #333; border-bottom: 1px solid #eee; padding-bottom: 4px; }
+        .info-detalhes strong { color: #8a6d3b; text-transform: uppercase; font-size: 0.75rem; }
+
+        footer { margin-top: auto; padding: 40px; font-size: 0.8rem; opacity: 0.5; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <header>
+        <h1>Flecheiro</h1>
+        <p>A Pureza do Fundamento</p>
+    </header>
+
+    <main style="width: 100%;">
+        <div class="card-validacao">
+            <div id="scanner-ui">
+                <div class="loader"></div>
+                <p class="status-scan" id="status-text">AGUARDANDO LEITURA DO QR CODE...</p>
+                <p style="margin-top: 15px; font-size: 0.8rem; opacity: 0.6;">Aproxime a câmera do produto para validar a originalidade.</p>
+            </div>
+        </div>
+
+        <section class="manifesto">
+            <h3>A Verdadeira e Única Marca Flecheiro</h3>
+            <p>
+                No universo religioso, a <strong>pureza do material</strong> é o que sustenta a força do seu ritual. A <strong>Flecheiro</strong> não produz em massa; nós consagramos. Cada item é selecionado sob os mais rígidos preceitos de pureza. Exija o selo, valide via QR Code e proteja seu Axé.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2024 Flecheiro - Tradição e Fundamento.
+    </footer>
+</div>
+
+<div id="resultado">
+    <div class="certificado-box">
+        <h2 style="font-family: 'Cinzel', serif; font-size: 1.8rem; color: #8a6d3b;">CERTIFICADO DE ORIGINALIDADE</h2>
+        <div style="font-size: 40px; margin: 20px 0;">🏹</div>
+        <div class="info-detalhes" id="detalhes-produto"></div>
+        <div style="margin: 20px 0; padding: 10px; background: #04120b; color: #fff; font-weight: bold; text-transform: uppercase; font-size: 0.8rem;">
+            Produto Flecheiro - Consagrado e Autêntico
+        </div>
+        <button onclick="window.location.href=window.location.pathname" style="margin-top: 20px; padding: 10px 20px; cursor: pointer; border: 1px solid #ccc; background: #fff;">Nova Verificação</button>
+    </div>
+</div>
+
+<script>
+    const BANCO_DADOS = {
+        "FLX-777": { nome: "Guia de Proteção de Oxalá", material: "Cristal Legítimo", data: "15/10/2025", origem: "Fábrica Flecheiro - SP" },
+        "AXE-2024": { nome: "Quartinha de Barro Consagrada", material: "Argila Mineral Pura", data: "02/01/2024", origem: "Ateliê Flecheiro - BA" }
+    };
+
+    window.onload = function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const codigoUrl = urlParams.get('id');
+
+        if (codigoUrl) {
+            const code = codigoUrl.toUpperCase();
+            document.getElementById('status-text').innerText = "ANALISANDO FUNDAMENTO...";
+            
+            // Simula um tempo de análise de 2 segundos para dar peso à verificação
+            setTimeout(() => {
+                validar(code);
+            }, 2000);
+        }
+    }
+
+    function validar(code) {
+        const containerDetalhes = document.getElementById('detalhes-produto');
+        const modalResultado = document.getElementById('resultado');
+
+        if (BANCO_DADOS[code]) {
+            const produto = BANCO_DADOS[code];
+            containerDetalhes.innerHTML = `
+                <p><strong>Produto:</strong> ${produto.nome}</p>
+                <p><strong>Matéria-Prima:</strong> ${produto.material}</p>
+                <p><strong>Data de Consagração:</strong> ${produto.data}</p>
+                <p><strong>Série Digital:</strong> ${code}</p>
+                <p><strong>Procedência:</strong> ${produto.origem}</p>
+            `;
+            modalResultado.style.display = 'flex';
+        } else {
+            document.getElementById('status-text').innerText = "CÓDIGO INVÁLIDO OU NÃO CONSAGRADO";
+            document.getElementById('status-text').style.color = "red";
+            alert("⚠️ ALERTA DE SEGURANÇA:\n\nEste produto não foi localizado em nossos registros de consagração. Risco de falsificação detectado.");
+        }
+    }
+</script>
+</body>
+</html>
